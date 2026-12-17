@@ -1,0 +1,559 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e5c46"><title>دفتر إيجارات</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12211c;--muted:#6d7d77;--line:#e4eae6;--bg:#eef2ef;--card:#fff;--green:#0e5c46;--green2:#12805e;--mint:#e9f4ef;--red:#b3261e;--redbg:#fceceb;--amber:#8a5a00;--amberbg:#fdf2de;--grey:#63736d;--greybg:#eff3f1}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+body{font-family:Cairo,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.35;direction:rtl}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 92px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 2px 10px}
+.bar h1{font-size:21px;font-weight:800;letter-spacing:-.3px}
+.bar .sub{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.ico{width:36px;height:36px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);cursor:pointer}
+.ico svg{width:18px;height:18px;stroke:var(--ink);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sum{background:linear-gradient(150deg,#0f6a51,#0b4b3a);border-radius:22px;padding:15px 15px 13px;color:#fff;box-shadow:0 10px 24px rgba(14,92,70,.24)}
+.sum .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.sum .t{font-size:12px;font-weight:700;color:#bfe0d3}
+.sum .m{font-size:11px;color:#9fd0bd;background:rgba(255,255,255,.12);padding:3px 8px;border-radius:8px;font-weight:700}
+.sum .grid{display:flex;gap:8px}
+.sum .cell{flex:1;background:rgba(255,255,255,.09);border-radius:13px;padding:9px 10px}
+.sum .cell b{display:block;font-size:17px;font-weight:800;letter-spacing:-.3px;margin-top:2px}
+.sum .cell span{font-size:10.5px;color:#bfe0d3;font-weight:600}
+.sum .cell.bad b{color:#ffb4ad}.sum .cell.ok b{color:#a8f0cd}
+.chips{display:flex;gap:7px;margin:12px 0 9px;overflow:auto;padding-bottom:2px}
+.chip{font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:11px;background:#fff;border:1px solid var(--line);color:var(--muted);white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:8px;cursor:pointer}
+.row .av{width:36px;height:36px;border-radius:12px;background:var(--mint);color:var(--green);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.row .mid{flex:1;min-width:0}
+.row .nm{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .un{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .end{text-align:left;flex:none}
+.row .amt{font-size:13.5px;font-weight:800;letter-spacing:-.2px}
+.row .amt i{font-size:10px;font-weight:700;color:var(--muted);font-style:normal}
+.tag{display:inline-block;font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px;margin-top:3px}
+.tag.red{background:var(--redbg);color:var(--red)}.tag.amb{background:var(--amberbg);color:var(--amber)}
+.tag.grn{background:var(--mint);color:var(--green)}.tag.gry{background:var(--greybg);color:var(--grey)}
+.nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;padding-bottom:env(safe-area-inset-bottom);z-index:40}
+.nav .it{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;color:#93a29c;cursor:pointer;padding-top:8px}
+.nav .it svg{width:21px;height:21px;stroke:#93a29c;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nav .it.on{color:var(--green)}.nav .it.on svg{stroke:var(--green)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px}
+.bal{background:#fff;border:1px solid var(--line);border-radius:20px;padding:13px 14px}
+.bal .l{font-size:11.5px;color:var(--muted);font-weight:700}
+.bal .v{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.25}
+.bal .v i{font-size:12px;font-weight:700;color:var(--muted);font-style:normal}
+.vr{display:flex;align-items:center;justify-content:space-between}
+.bal .f{font-size:11px;color:var(--muted);font-weight:600;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;display:flex;justify-content:space-between;gap:8px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:9px}
+.kv div{background:#fff;padding:7px 10px}
+.kv span{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.kv b{font-size:12px;font-weight:700;margin-top:1px;display:block}
+.sec{font-size:12px;font-weight:800;color:var(--muted);margin:12px 2px 6px;display:flex;justify-content:space-between;align-items:center}
+.lg{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lg .li{display:flex;align-items:center;gap:8px;padding:8px 11px;border-bottom:1px solid var(--line)}
+.lg .li:last-child{border:0}
+.lg .dt{font-size:10.5px;color:var(--muted);font-weight:700;width:58px;flex:none}
+.lg .ds{flex:1;min-width:0}.lg .ds b{font-size:12px;font-weight:700;display:block}
+.lg .ds span{font-size:10px;color:var(--muted);font-weight:600}
+.lg .amt2{font-size:12.5px;font-weight:800;flex:none;width:62px;text-align:left;direction:ltr}
+.plus{color:var(--red)}.minus{color:var(--green)}
+.lg .rb{font-size:10px;color:var(--muted);font-weight:700;width:52px;text-align:left;flex:none;direction:ltr}
+.acts{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:800;font-family:Cairo;border:0;cursor:pointer}
+.btn.p{background:var(--green);color:#fff;box-shadow:0 8px 16px rgba(14,92,70,.22)}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tot{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;text-align:center}
+.tot .l{font-size:11.5px;color:var(--muted);font-weight:700}
+.tot .v{font-size:30px;font-weight:800;letter-spacing:-1px;color:var(--red)}
+.tot .v i{font-size:13px;font-style:normal;font-weight:700}
+.tot .f{font-size:11px;color:var(--muted);font-weight:600;margin-top:4px}
+.ar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px;margin-bottom:8px}
+.ar .t1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ar .nm{font-size:13.5px;font-weight:800}.ar .un{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.ar .am{font-size:15px;font-weight:800;color:var(--red);letter-spacing:-.3px;white-space:nowrap}
+.ar .am i{font-size:10px;font-style:normal;color:var(--muted)}
+.ar .meta{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.ar .meta span{font-size:10px;font-weight:700;color:var(--grey);background:var(--greybg);padding:3px 7px;border-radius:7px}
+.ar .bts{display:flex;gap:6px;margin-top:8px}
+.ar .bts .b{flex:1;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11.5px;font-weight:800;cursor:pointer;border:0;font-family:Cairo}
+.ar .bts .b1{background:#e7f6ee;color:#12784f}.ar .bts .b2{background:var(--ink);color:#fff}
+.ar .bts .b svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.set{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.set .sr{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line)}
+.set .sr:last-child{border:0}
+.set .sr .tx{flex:1}.set .sr .tx b{font-size:12.5px;font-weight:700;display:block}
+.set .sr .tx span{font-size:10.5px;color:var(--muted);font-weight:600}
+.sw{width:44px;height:26px;border-radius:20px;background:#d7dfda;position:relative;flex:none;cursor:pointer}
+.sw:after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.15s}
+.sw.on{background:var(--green2)}.sw.on:after{right:21px}
+.stp{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none;background:#fafcfb}
+.stp b{width:26px;height:28px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--muted);font-weight:800;cursor:pointer}
+.stp span{width:28px;text-align:center;font-size:12.5px;font-weight:800;border-right:1px solid var(--line);border-left:1px solid var(--line);line-height:28px}
+.usr{display:flex;align-items:center;gap:9px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.usr:last-child{border:0}
+.usr .av{width:32px;height:32px;border-radius:50%;background:var(--mint);color:var(--green);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.usr .tx{flex:1}.usr .tx b{font-size:12.5px;font-weight:700;display:block}.usr .tx span{font-size:10px;color:var(--muted);font-weight:600}
+.note{font-size:10.5px;color:var(--muted);font-weight:600;text-align:center;margin-top:10px;line-height:1.7}
+.empty{text-align:center;padding:40px 20px;color:var(--muted);font-size:12.5px;font-weight:600}
+.empty b{display:block;font-size:14px;color:var(--ink);margin-bottom:6px}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#0f6a51,#083a2d)}
+.lbox{width:100%;max-width:360px;background:#fff;border-radius:24px;padding:24px 20px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.lbox h2{font-size:20px;font-weight:800;text-align:center}
+.lbox p{font-size:12px;color:var(--muted);text-align:center;margin:4px 0 18px;font-weight:600}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.fld input,.fld select{width:100%;height:46px;border:1px solid var(--line);border-radius:13px;padding:0 12px;font-family:Cairo;font-size:14px;font-weight:600;background:#fafcfb;color:var(--ink)}
+.fld input:focus,.fld select:focus{outline:2px solid #cfe8dc;border-color:var(--green2)}
+.err{background:var(--redbg);color:var(--red);font-size:11.5px;font-weight:700;padding:9px 11px;border-radius:11px;margin-bottom:10px;display:none}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(10,25,20,.45);display:none;align-items:flex-end;justify-content:center;z-index:60}
+#modal.on{display:flex}
+.sheet{width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.sheet h3 span{font-size:12px;color:var(--muted);cursor:pointer;font-weight:700}
+.two{display:flex;gap:9px}.two>*{flex:1}
+.toast{position:fixed;bottom:80px;right:50%;transform:translateX(50%);background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;padding:11px 18px;border-radius:14px;z-index:80;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+.hide{display:none!important}
+@media print{.nav,.acts,.bar .ico,#back{display:none!important}.wrap{max-width:none;padding:0}body{background:#fff}}
+</style></head><body>
+
+<div id="login"><div class="lbox">
+  <h2>دفتر إيجارات</h2><p>ادخل بحسابك</p>
+  <div class="err" id="lerr"></div>
+  <div class="fld"><label>اسم المستخدم</label><input id="lu" placeholder="Ahmed" autocomplete="username"></div>
+  <div class="fld"><label>كلمة السر</label><input id="lp" type="password" inputmode="numeric" placeholder="••••" autocomplete="current-password"></div>
+  <button class="btn p" style="width:100%;margin-top:6px" id="lbtn">دخول</button>
+  <p style="margin-top:14px;font-size:10.5px">الحسابين: Ahmed و aboda — نفس الصلاحيات</p>
+</div></div>
+
+<div id="app" class="hide">
+  <div class="wrap" id="view"></div>
+  <div class="nav" id="nav"></div>
+</div>
+<div id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const CFG={apiKey:"AIzaSyAWo5MtjzJMLr0pWhyYxgKlFp4H7hfxYxo",authDomain:"daftar-ijarat-staging.firebaseapp.com",projectId:"daftar-ijarat-staging",storageBucket:"daftar-ijarat-staging.firebasestorage.app",messagingSenderId:"687616627572",appId:"1:687616627572:web:f24f6694f8c3993aed1221"};
+firebase.initializeApp(CFG);
+const auth=firebase.auth(), db=firebase.firestore();
+const COL={units:'ij_units',contracts:'ij_contracts',payments:'ij_payments',settings:'ij_settings',events:'ij_events'};
+const SUF='#dftr-stg';
+const USERS={ahmed:{email:'ahmed@staging.daftar.app',name:'أحمد'},aboda:{email:'aboda@staging.daftar.app',name:'عبودة'}};
+const M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const S={units:[],contracts:[],payments:[],settings:{beforeDays:3,onDue:true,afterEvery:5,increaseMonth:12,recipients:['ahmed','aboda'],notify:true,wa:true},user:null,view:'list',filter:'all',open:null,ready:false};
+const $=s=>document.querySelector(s);
+const el=(id)=>document.getElementById(id);
+const num=n=>Math.round(n||0).toLocaleString('en-US');
+const money=n=>num(n)+' ج.م';
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d;};
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dstr=d=>d.getDate()+' '+M[d.getMonth()];
+const dfull=d=>d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();
+const days=(a,b)=>Math.round((b-a)/864e5);
+function addMonths(d,n){const x=new Date(d.getFullYear(),d.getMonth()+n,1);const day=Math.min(d.getDate(),new Date(x.getFullYear(),x.getMonth()+1,0).getDate());x.setDate(day);return x;}
+function dayIn(y,m,day){const last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(day,last));}
+function firstOfAfter(y,m,inc){ // first day of month after increase month inc (1-12) in year y
+  return inc===12?new Date(y+1,0,1):new Date(y,inc,1);}
+function increasesBetween(start,due,inc){
+  let k=0;let y=start.getFullYear();let d=firstOfAfter(y,inc,inc);
+  if(d<=start)d=firstOfAfter(y+1,inc,inc);
+  while(d<=due){k++;d=firstOfAfter(d.getFullYear(),inc,inc);}
+  return k;
+}
+function rentAt(c,due){
+  const start=new Date(c.startDate+'T00:00:00');
+  const inc=c.increaseMonth||S.settings.increaseMonth||12;
+  const k=increasesBetween(start,due,inc);
+  return Math.round((c.amount||0)*Math.pow(1+(c.increasePct||0)/100,k));
+}
+function chargesFor(c,upto){
+  const start=new Date(c.startDate+'T00:00:00');
+  const out=[];const step=c.cycle==='annual'?12:1;const dueDay=c.dueDay||start.getDate();
+  for(let n=0;n<240;n++){
+    const base=addMonths(start,n*step);
+    const d=dayIn(base.getFullYear(),base.getMonth(),dueDay);
+    if(upto&&d>upto)break;
+    out.push({id:c.id+'#'+n,contractId:c.id,date:d,amount:rentAt(c,d),n,label:(c.cycle==='annual'?'إيجار سنوي':'إيجار '+M[d.getMonth()])});
+    if(!upto&&n>400)break;
+  }
+  return out;
+}
+function paysFor(cid){return S.payments.filter(p=>p.contractId===cid).sort((a,b)=>a.date<b.date?-1:1);}
+function balanceOf(c){
+  const ch=chargesFor(c,today());
+  const paid=paysFor(c.id).reduce((s,p)=>s+(+p.amount||0),0);
+  return (c.openingBalance||0)+ch.reduce((s,x)=>s+x.amount,0)-paid;
+}
+function arrearsInfo(c){
+  const ch=chargesFor(c,today());if(!ch.length)return null;
+  let pool=paysFor(c.id).reduce((s,p)=>s+(+p.amount||0),0)-(c.openingBalance||0);
+  for(const x of ch){ if(pool>=x.amount){pool-=x.amount;} else {return {from:x.date,days:Math.max(0,days(x.date,today())),unpaid:ch.filter(y=>y.date>=x.date).reduce((s,y)=>s+y.amount,0)-Math.max(0,pool)};} }
+  return null;
+}
+function nextDue(c){
+  const all=chargesFor(c,null);const t=today();
+  return all.find(x=>x.date>t)||null;
+}
+function ledger(c){
+  const rows=[];
+  if(c.openingBalance)rows.push({date:new Date(c.startDate+'T00:00:00'),t:'رصيد افتتاحي',sub:'من قبل البرنامج',amt:+c.openingBalance,open:true});
+  chargesFor(c,today()).forEach(x=>rows.push({date:x.date,t:x.label,sub:'مستحق',amt:x.amount}));
+  paysFor(c.id).forEach(p=>rows.push({date:new Date(p.date+'T00:00:00'),t:'دفعة',sub:p.method||'كاش',amt:-(+p.amount||0)}));
+  rows.sort((a,b)=>a.date-b.date);
+  let run=0;rows.forEach(r=>{run+=r.amt;r.run=run;});
+  return rows.reverse();
+}
+function status(c){
+  const b=balanceOf(c);const a=arrearsInfo(c);
+  if(a&&a.days>0)return {k:'late',tag:'متأخر '+a.days+' يوم',cls:'red'};
+  const nd=nextDue(c);const t=today();
+  if(nd&&days(t,nd.date)<=7)return {k:'due',tag:(days(t,nd.date)===0?'مستحق النهاردة':'مستحق '+dstr(nd.date)),cls:'amb'};
+  if(b>0)return {k:'due',tag:'عليه '+num(b)+' ج.م',cls:'amb'};
+  return {k:'paid',tag:'مسدد',cls:'grn'};
+}
+function toast(t){const x=el('toast');x.textContent=t;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),2200);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function initials(n){const p=String(n||'').trim().split(/\s+/).filter(Boolean);if(!p.length)return '؟';return (p[0][0]||'')+(p.length>1?(p[p.length-1][0]||''):'');}
+async function addEvent(type,text){try{await db.collection(COL.events).add({type,text,at:new Date().toISOString(),by:S.user?S.user.name:''});}catch(e){}}
+/* ================= AUTH ================= */
+function accFor(u){
+  if(!u)return null;
+  if(USERS[u])return USERS[u];
+  const k=Object.keys(USERS).find(k=>USERS[k].name===u||USERS[k].email.split('@')[0]===u);
+  return k?USERS[k]:null;
+}
+async function login(){
+  const raw=(el('lu').value||'').trim();
+  const u=raw.toLowerCase();
+  const p=(el('lp').value||'').trim();
+  const acc=accFor(u)||accFor(raw);
+  const box=el('lerr');box.style.display='none';
+  if(!acc){box.textContent='اسم المستخدم غلط. اكتب Ahmed أو aboda';box.style.display='block';return;}
+  if(!p){box.textContent='اكتب كلمة السر';box.style.display='block';return;}
+  el('lbtn').textContent='بيدخل...';
+  for(const pw of [p,p+SUF]){
+    try{await auth.signInWithEmailAndPassword(acc.email,pw);el('lbtn').textContent='دخول';return;}
+    catch(e){ if(e.code==='auth/too-many-requests'){box.textContent='محاولات كتير، استنى شوية وجرب تاني';box.style.display='block';el('lbtn').textContent='دخول';return;} }
+  }
+  box.textContent='كلمة السر غلط';box.style.display='block';el('lbtn').textContent='دخول';
+}
+el('lbtn').onclick=login;
+el('lp').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+auth.onAuthStateChanged(u=>{
+  if(u){
+    const k=Object.keys(USERS).find(k=>USERS[k].email===u.email);
+    S.user=k?{key:k,...USERS[k]}:{key:'?',email:u.email,name:u.email.split('@')[0]};
+    el('login').classList.add('hide');el('app').classList.remove('hide');
+    startData();
+  }else{
+    el('login').classList.remove('hide');el('app').classList.add('hide');
+  }
+});
+function startData(){
+  db.collection(COL.units).onSnapshot(s=>{S.units=s.docs.map(d=>({id:d.id,...d.data()}));render();},e=>toast('مشكلة في القراءة: '+e.code));
+  db.collection(COL.contracts).onSnapshot(s=>{S.contracts=s.docs.map(d=>({id:d.id,...d.data()}));render();});
+  db.collection(COL.payments).onSnapshot(s=>{S.payments=s.docs.map(d=>({id:d.id,...d.data()}));render();});
+  db.collection(COL.settings).doc('main').onSnapshot(d=>{if(d.exists)S.settings={...S.settings,...d.data()};render();});
+}
+/* ================= SHELL ================= */
+const IC={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',warn:'<path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9v5M12 17.5h.01"/>',bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',plus:'<path d="M12 5v14M5 12h14"/>',back:'<path d="M9 5l7 7-7 7"/>',wa:'<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>'};
+const svg=(p,cls)=>'<svg viewBox="0 0 24 24" class="'+(cls||'')+'">'+p+'</svg>';
+function renderNav(){
+  const items=[['list','الإيجارات',IC.home],['arrears','المتأخرات',IC.warn],['settings','التذكيرات',IC.bell]];
+  el('nav').innerHTML=items.map(([k,t,ic])=>'<div class="it '+(S.view===k?'on':'')+'" onclick="go(\''+k+'\')">'+svg(ic)+t+'</div>').join('');
+}
+function go(v,id){S.view=v;S.open=id||null;render();window.scrollTo(0,0);}
+function render(){
+  if(!S.user)return;
+  renderNav();
+  const v=el('view');
+  if(S.view==='list')v.innerHTML=viewList();
+  else if(S.view==='detail')v.innerHTML=viewDetail();
+  else if(S.view==='arrears')v.innerHTML=viewArrears();
+  else if(S.view==='settings')v.innerHTML=viewSettings();
+}
+/* ================= LIST ================= */
+function monthStats(){
+  const t=today(),y=t.getFullYear(),m=t.getMonth();
+  let due=0,paid=0;
+  S.contracts.forEach(c=>{chargesFor(c,t).forEach(x=>{if(x.date.getFullYear()===y&&x.date.getMonth()===m)due+=x.amount;});});
+  S.payments.forEach(p=>{const d=new Date(p.date+'T00:00:00');if(d.getFullYear()===y&&d.getMonth()===m)paid+=(+p.amount||0);});
+  const arr=S.contracts.reduce((s,c)=>s+Math.max(0,balanceOf(c)),0);
+  return {due,paid,arr,left:Math.max(0,due-paid)};
+}
+function viewList(){
+  const t=today();const st=monthStats();
+  let rows=S.contracts.filter(c=>c.active!==false).map(c=>({c,s:status(c),b:balanceOf(c),a:arrearsInfo(c),cur:rentAt(c,today())}));
+  rows.sort((x,y)=>{const o={late:0,due:1,paid:2};if(o[x.s.k]!==o[y.s.k])return o[x.s.k]-o[y.s.k];
+    if(x.s.k==='late')return (y.a?y.a.days:0)-(x.a?x.a.days:0);
+    return String(x.c.tenant).localeCompare(String(y.c.tenant),'ar');});
+  if(S.filter==='late')rows=rows.filter(r=>r.s.k==='late');
+  if(S.filter==='due')rows=rows.filter(r=>r.s.k==='due');
+  if(S.filter==='paid')rows=rows.filter(r=>r.s.k==='paid');
+  const body=rows.length?rows.map(r=>{
+    const u=S.units.find(u=>u.id===r.c.unitId);
+    const cyc=r.c.cycle==='annual'?'سنوي':'شهري';
+    return '<div class="row" onclick="go(\'detail\',\''+r.c.id+'\')"><div class="av">'+initials(r.c.tenant)+'</div>'+
+      '<div class="mid"><div class="nm">'+esc(r.c.tenant)+'</div><div class="un">'+esc((u&&u.name)||r.c.unitName||'وحدة')+' · '+cyc+'</div></div>'+
+      '<div class="end"><div class="amt">'+num(r.cur)+' <i>ج.م</i></div><div class="tag '+r.s.cls+'">'+r.s.tag+'</div></div></div>';
+  }).join(''):'<div class="empty"><b>مفيش عقود لسه</b>اضغط + فوق وتضيف أول وحدة ومستأجر</div>';
+  return '<div class="bar"><div><h1>الإيجارات</h1><div class="sub">'+M[t.getMonth()]+' '+t.getFullYear()+' · '+S.contracts.filter(c=>c.active!==false).length+' وحدة</div></div>'+
+    '<div style="display:flex;gap:7px"><div class="ico" style="background:var(--green);border-color:var(--green)" onclick="editContract()">'+svg(IC.plus,'')+'</div>'+
+    '<div class="ico" onclick="whoami()">'+svg(IC.bell)+'</div></div></div>'+
+    '<div class="sum"><div class="top"><div class="t">إجمالي إيجار '+M[t.getMonth()]+'</div><div class="m">'+num(st.due)+' ج.م</div></div>'+
+    '<div class="grid"><div class="cell bad"><span>متأخرات</span><b>'+num(st.arr)+'</b></div>'+
+    '<div class="cell ok"><span>محصل</span><b>'+num(st.paid)+'</b></div>'+
+    '<div class="cell"><span>مستحق</span><b>'+num(st.left)+'</b></div></div></div>'+
+    (function(){const rem=reminderItems();if(!rem.length)return '';return '<div class="card" style="padding:10px 12px;margin-top:10px;border-color:#f3d9a5;background:#fffaf0"><div style="font-size:11.5px;font-weight:800;color:#8a5a00">عندك '+rem.length+' تذكير</div><div style="font-size:10.5px;color:#6d7d77;font-weight:600;margin-top:3px">'+rem.slice(0,2).map(r=>esc(r.c.tenant)+' — '+r.short).join(' · ')+(rem.length>2?' · +'+(rem.length-2):'')+'</div></div>';})()+
+    '<div class="chips">'+[['all','الكل'],['late','متأخر'],['due','مستحق'],['paid','مدفوع']].map(([k,t2])=>'<div class="chip '+(S.filter===k?'on':'')+'" onclick="S.filter=\''+k+'\';render()">'+t2+'</div>').join('')+'</div>'+
+    body;
+}
+function whoami(){
+  const u=S.user;
+  sheet('<h3>حسابك<span onclick="closeSheet()">إغلاق</span></h3>'+
+    '<div class="set"><div class="usr"><div class="av">'+initials(u.name)+'</div><div class="tx"><b>'+esc(u.name)+'</b><span>'+esc(u.email)+'</span></div></div></div>'+
+    '<p class="note">الاتنين (أحمد وعبودة) شايفين نفس البيانات وبيستلموا نفس التذكيرات.</p>'+
+    '<button class="btn g" style="width:100%;margin-top:12px" onclick="auth.signOut()">خروج</button>');
+}
+/* ================= DETAIL ================= */
+function viewDetail(){
+  const c=S.contracts.find(x=>x.id===S.open);
+  if(!c)return '<div class="empty"><b>مش لاقي العقد</b>ارجع للقائمة</div>';
+  const u=S.units.find(u=>u.id===c.unitId);
+  const b=balanceOf(c),st=status(c),L=ledger(c).slice(0,14);
+  const start=new Date(c.startDate+'T00:00:00');
+  const inc=c.increaseMonth||S.settings.increaseMonth||12;
+  const cur=rentAt(c,today());
+  const kv=[['الإيجار',num(cur)+' ج.م · '+(c.cycle==='annual'?'سنوي':'شهري')+(cur!==+c.amount?' (كان '+num(c.amount)+')':'')],
+    ['يوم الاستحقاق',(c.dueDay||start.getDate())+' من كل شهر'],
+    ['بداية العقد',dfull(start)],
+    ['الزيادة السنوية',(c.increasePct||0)+'% في '+M[inc-1]],
+    ['مدة العقد',(c.lengthMonths||0)?(c.lengthMonths+' شهر'):'مفتوح'],
+    ['المدفوع كله',num(paysFor(c.id).reduce((s,p)=>s+(+p.amount||0),0))+' ج.م']];
+  const rows=L.map(r=>'<div class="li"><div class="dt">'+dstr(r.date)+'</div><div class="ds"><b>'+esc(r.t)+'</b><span>'+esc(r.sub||'')+'</span></div>'+
+    '<div class="amt2 '+(r.amt>=0?'plus':'minus')+'">'+(r.amt>=0?'+':'−')+num(Math.abs(r.amt))+'</div><div class="rb">'+num(r.run)+'</div></div>').join('');
+  const pays=paysFor(c.id);
+  return '<div class="bar" style="padding-bottom:6px"><div style="display:flex;align-items:center;gap:10px"><div class="ico" onclick="go(\'list\')">'+svg(IC.back)+'</div>'+
+    '<div><h1 style="font-size:17px">'+esc((u&&u.name)||c.unitName||'وحدة')+'</h1><div class="sub">'+esc(c.tenant)+(c.phone?' · <span dir="ltr">'+esc(c.phone)+'</span>':'')+'</div></div></div>'+
+    (c.phone?'<div class="ico" style="background:#e7f6ee;border-color:#d3ecdf" onclick="waMsg(\''+c.id+'\')">'+svg(IC.wa)+'</div>':'')+'</div>'+
+    '<div class="bal"><div class="l">الرصيد المستحق</div><div class="vr"><div class="v">'+num(Math.max(0,b))+' <i>ج.م</i></div><div class="tag '+st.cls+'">'+st.tag+'</div></div>'+
+    '<div class="f"><span>آخر دفعة: '+(pays.length?(money(pays[pays.length-1].amount)+' في '+dstr(new Date(pays[pays.length-1].date+'T00:00:00'))):'مفيش')+'</span><span>'+L.length+' حركة</span></div></div>'+
+    '<div class="kv">'+kv.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')+'</div>'+
+    '<div class="sec"><span>كشف الحساب</span><span style="font-weight:700">'+dstr(today())+'</span></div>'+
+    '<div class="lg">'+(rows||'<div class="li"><div class="ds"><b>لسه مفيش حركات</b></div></div>')+'</div>'+
+    '<div class="acts"><button class="btn p" onclick="payModal(\''+c.id+'\')">'+svg(IC.plus)+'تسجيل دفعة</button>'+
+    '<button class="btn g" onclick="statement(\''+c.id+'\')">'+svg(IC.doc)+'بيان حساب</button>'+
+    '<button class="btn g" style="flex:none;width:52px" onclick="editContract(\''+c.id+'\')">✎</button></div>';
+}
+/* ================= ARREARS ================= */
+function viewArrears(){
+  const list=S.contracts.filter(c=>c.active!==false).map(c=>({c,a:arrearsInfo(c),b:balanceOf(c)})).filter(x=>x.a&&x.a.days>0).sort((a,b)=>b.a.days-a.a.days);
+  const total=list.reduce((s,x)=>s+Math.max(0,x.b),0);
+  const one=list.filter(x=>x.a.days<=30).reduce((s,x)=>s+Math.max(0,x.b),0);
+  const two=list.filter(x=>x.a.days>30&&x.a.days<=60).reduce((s,x)=>s+Math.max(0,x.b),0);
+  const more=list.filter(x=>x.a.days>60).reduce((s,x)=>s+Math.max(0,x.b),0);
+  const cards=list.map(x=>{
+    const u=S.units.find(u=>u.id===x.c.unitId);
+    return '<div class="ar"><div class="t1"><div><div class="nm">'+esc(x.c.tenant)+'</div><div class="un">'+esc((u&&u.name)||'')+' · '+num(x.c.amount)+' '+(x.c.cycle==='annual'?'سنوي':'شهري')+'</div></div>'+
+      '<div class="am">'+num(Math.max(0,x.b))+' <i>ج.م</i></div></div>'+
+      '<div class="meta"><span>متأخر من '+dstr(x.a.from)+'</span><span>'+x.a.days+' يوم</span></div>'+
+      '<div class="bts"><button class="b b1" onclick="waMsg(\''+x.c.id+'\')">'+svg(IC.wa)+'تذكير واتساب</button>'+
+      '<button class="b b2" onclick="payModal(\''+x.c.id+'\')">'+svg(IC.plus)+'تسجيل دفعة</button></div></div>';
+  }).join('');
+  const bar=total?('<div class="card" style="padding:11px 13px"><div style="display:flex;height:9px;gap:3px">'+
+    (one?'<div style="width:'+(one/total*100)+'%;background:#c0392b;border-radius:6px"></div>':'')+
+    (two?'<div style="width:'+(two/total*100)+'%;background:#e08a80;border-radius:6px"></div>':'')+
+    (more?'<div style="width:'+(more/total*100)+'%;background:#f0c9c4;border-radius:6px"></div>':'')+
+    '</div><div style="display:flex;justify-content:space-between;margin-top:7px;font-size:10px;font-weight:700;color:#6d7d77">'+
+    '<span>شهر: '+num(one)+'</span><span>شهرين: '+num(two)+'</span>'+(more?'<span>أكتر: '+num(more)+'</span>':'')+'</div></div>'):'';
+  return '<div class="bar"><div><h1>المتأخرات</h1><div class="sub">'+list.length+' مستأجر · '+dstr(today())+'</div></div>'+
+    '<div class="ico" onclick="go(\'list\')">'+svg(IC.home)+'</div></div>'+
+    '<div class="tot"><div class="l">إجمالي المتأخرات</div><div class="v">'+num(total)+' <i>ج.م</i></div>'+
+    '<div class="f">'+(list.length?'أقدم متأخر '+list[0].a.days+' يوم':'كله مسدد')+'</div></div>'+
+    '<div style="height:10px"></div>'+bar+
+    '<div class="sec"><span>الأقدم الأول</span></div>'+
+    (cards||'<div class="empty"><b>مفيش متأخرات</b>كل الإيجارات المستحقة متسجلة</div>')+
+    '<p class="note">تذكير الواتساب بيفتح رسالة جاهزة في واتساب، إنت اللي بتضغط إرسال.</p>';
+}
+/* ================= SETTINGS ================= */
+function viewSettings(){
+  const s=S.settings;
+  const rec=['ahmed','aboda'].map(k=>{const on=(s.recipients||[]).includes(k);
+    return '<div class="usr"><div class="av">'+initials(USERS[k].name)+'</div><div class="tx"><b>'+USERS[k].name+'</b><span>'+(k==='ahmed'?'صاحب الحساب':'شريك في نفس الحساب')+'</span></div>'+
+      '<div class="sw '+(on?'on':'')+'" onclick="toggleRecip(\''+k+'\')"></div></div>';}).join('');
+  return '<div class="bar"><div><h1>التذكيرات</h1><div class="sub">بتوصل لأحمد وعبودة الاتنين</div></div>'+
+    '<div class="ico" onclick="go(\'list\')">'+svg(IC.bell)+'</div></div>'+
+    '<div class="sec" style="margin-top:2px"><span>مواعيد التذكير</span></div>'+
+    '<div class="set">'+
+      '<div class="sr"><div class="tx"><b>قبل الاستحقاق</b><span>فاضل '+s.beforeDays+' أيام على الميعاد</span></div>'+
+        '<div class="stp"><b onclick="bump(\'beforeDays\',-1)">−</b><span>'+s.beforeDays+'</span><b onclick="bump(\'beforeDays\',1)">+</b></div>'+
+        '<div class="sw '+(s.beforeDays>0?'on':'')+'" onclick="bump(\'beforeDays\','+(s.beforeDays>0?'-'+s.beforeDays:'3')+')"></div></div>'+
+      '<div class="sr"><div class="tx"><b>يوم الاستحقاق</b><span>الصبح يوم ما الإيجار يستحق</span></div>'+
+        '<div class="sw '+(s.onDue?'on':'')+'" onclick="toggleSw(\'onDue\')"></div></div>'+
+      '<div class="sr"><div class="tx"><b>بعد الاستحقاق</b><span>كل '+s.afterEvery+' أيام لحد ما يدفع</span></div>'+
+        '<div class="stp"><b onclick="bump(\'afterEvery\',-1)">−</b><span>'+s.afterEvery+'</span><b onclick="bump(\'afterEvery\',1)">+</b></div>'+
+        '<div class="sw '+(s.afterEvery>0?'on':'')+'" onclick="bump(\'afterEvery\','+(s.afterEvery>0?'-'+s.afterEvery:'5')+')"></div></div>'+
+    '</div>'+
+    '<div class="sec"><span>مين يستلم التذكير</span></div><div class="set">'+rec+'</div>'+
+    '<div class="sec"><span>طريقة التذكير</span></div>'+
+    '<div class="set">'+
+      '<div class="sr"><div class="tx"><b>إشعار في المتصفح</b><span>لما التطبيق مفتوح</span></div>'+
+        '<div class="sw '+(s.notify?'on':'')+'" onclick="toggleSw(\'notify\')"></div></div>'+
+      '<div class="sr"><div class="tx"><b>رسالة واتساب جاهزة للمستأجر</b><span>إنت اللي بتضغط إرسال</span></div>'+
+        '<div class="sw '+(s.wa?'on':'')+'" onclick="toggleSw(\'wa\')"></div></div>'+
+    '</div>'+
+    '<div class="sec"><span>الزيادة السنوية</span></div>'+
+    '<div class="set"><div class="sr"><div class="tx"><b>بتتحسب في شهر</b><span>وبتتطبق من أول الشهر اللي بعده</span></div>'+
+      '<select id="incm" onchange="S.settings.increaseMonth=+this.value" style="height:36px;border:1px solid var(--line);border-radius:10px;font-family:Cairo;font-weight:700;font-size:12px;padding:0 8px;background:#fafcfb">'+
+      M.map((m,i)=>'<option value="'+(i+1)+'" '+((s.increaseMonth||12)===i+1?'selected':'')+'>'+m+'</option>').join('')+'</select></div></div>'+
+    '<div class="acts"><button class="btn p" onclick="saveSettings()">حفظ التعديلات</button>'+
+    '<button class="btn g" style="flex:none;width:56px" onclick="askNotify()">'+svg(IC.bell)+'</button></div>'+
+    '<p class="note">الإشعارات بتوصل والتطبيق مفتوح. الإشعارات في الخلفية (والتطبيق مقفول) محتاجة خدمة إشعارات مدفوعة أو إعداد إضافي — لسه مش متعمل.</p>';
+}
+function bump(k,d){S.settings[k]=Math.max(0,Math.min(30,(+S.settings[k]||0)+(+d||0)));render();}
+function toggleSw(k){S.settings[k]=!S.settings[k];render();}
+function toggleRecip(k){const a=S.settings.recipients||[];const i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.push(k);S.settings.recipients=a;render();}
+async function saveSettings(){
+  try{await db.collection(COL.settings).doc('main').set({...S.settings,updatedAt:new Date().toISOString(),updatedBy:S.user.name},{merge:true});toast('اتحفظ');}
+  catch(e){toast('مشكلة في الحفظ: '+e.code);}
+}
+function askNotify(){
+  if(!('Notification' in window)){toast('المتصفح مش بيدعم الإشعارات');return;}
+  Notification.requestPermission().then(p=>toast(p==='granted'?'الإشعارات شغالة':'الإشعارات مرفوضة'));
+}
+/* ================= SHEET ================= */
+function sheet(html){el('sheet').innerHTML=html;el('modal').classList.add('on');}
+function closeSheet(){el('modal').classList.remove('on');}
+el('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeSheet();});
+/* ================= PAYMENT ================= */
+function payModal(cid){
+  const c=S.contracts.find(x=>x.id===cid);if(!c)return;
+  const b=Math.max(0,balanceOf(c));
+  sheet('<h3>تسجيل دفعة — '+esc(c.tenant)+'<span onclick="closeSheet()">إغلاق</span></h3>'+
+    '<div class="fld"><label>المبلغ (ج.م)</label><input id="pa" type="number" inputmode="numeric" value="'+(b||c.amount)+'"></div>'+
+    '<div class="two"><div class="fld"><label>التاريخ</label><input id="pd" type="date" value="'+ymd(today())+'"></div>'+
+    '<div class="fld"><label>الطريقة</label><select id="pm"><option>كاش</option><option>انستاباي</option><option>محفظة إلكترونية</option></select></div></div>'+
+    '<div class="fld"><label>ملاحظة (اختياري)</label><input id="pn" placeholder="مثال: دفعة شهر ديسمبر"></div>'+
+    '<button class="btn p" style="width:100%" onclick="savePay(\''+cid+'\')">حفظ الدفعة</button>'+
+    '<p class="note">الرصيد الحالي '+num(b)+' ج.م</p>');
+}
+async function savePay(cid){
+  const a=+el('pa').value||0,d=el('pd').value,m=el('pm').value,n=el('pn').value||'';
+  if(a<=0){toast('اكتب مبلغ صحيح');return;}
+  try{
+    await db.collection(COL.payments).add({contractId:cid,amount:a,date:d,method:m,note:n,createdAt:new Date().toISOString(),by:S.user.name});
+    const c=S.contracts.find(x=>x.id===cid);
+    await addEvent('payment','دفعة '+a+' من '+c.tenant+' ('+m+')');
+    closeSheet();toast('اتسجلت الدفعة');
+  }catch(e){toast('مشكلة: '+e.code);}
+}
+/* ================= CONTRACT EDITOR ================= */
+function editContract(id){
+  const c=id?S.contracts.find(x=>x.id===id):null;
+  const u=c?S.units.find(u=>u.id===c.unitId):null;
+  const t=today();
+  sheet('<h3>'+(c?'تعديل العقد':'وحدة ومستأجر جديد')+'<span onclick="closeSheet()">إغلاق</span></h3>'+
+    '<div class="two"><div class="fld"><label>اسم الوحدة</label><input id="fu" value="'+esc((u&&u.name)||'')+'" placeholder="شقة 3 - الدور الثاني"></div>'+
+    '<div class="fld"><label>النوع</label><select id="ft">'+['شقة','محل','أرض','مخزن','أخرى'].map(x=>'<option '+(u&&u.type===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div></div>'+
+    '<div class="two"><div class="fld"><label>اسم المستأجر</label><input id="fn" value="'+esc(c?c.tenant:'')+'"></div>'+
+    '<div class="fld"><label>التليفون</label><input id="fp" dir="ltr" value="'+esc(c?c.phone||'':'')+'" placeholder="0100 000 0000"></div></div>'+
+    '<div class="two"><div class="fld"><label>قيمة الإيجار (ج.م)</label><input id="fa" type="number" inputmode="numeric" value="'+(c?c.amount:'')+'"></div>'+
+    '<div class="fld"><label>الدورة</label><select id="fc"><option value="monthly" '+(c&&c.cycle==='monthly'?'selected':'')+'>شهري</option><option value="annual" '+(c&&c.cycle==='annual'?'selected':'')+'>سنوي</option></select></div></div>'+
+    '<div class="two"><div class="fld"><label>يوم الاستحقاق</label><input id="fd" type="number" min="1" max="28" value="'+(c?c.dueDay||1:1)+'"></div>'+
+    '<div class="fld"><label>بداية العقد</label><input id="fs" type="date" value="'+(c?c.startDate:ymd(new Date(t.getFullYear(),t.getMonth(),1)))+'"></div></div>'+
+    '<div class="two"><div class="fld"><label>نسبة الزيادة السنوية %</label><input id="fi" type="number" value="'+(c?c.increasePct||0:0)+'"></div>'+
+    '<div class="fld"><label>مدة العقد (شهور)</label><input id="fl" type="number" value="'+(c?c.lengthMonths||0:12)+'"></div></div>'+
+    '<div class="two"><div class="fld"><label>شهر الزيادة</label><select id="fm">'+M.map((m,i)=>'<option value="'+(i+1)+'" '+((c?c.increaseMonth:S.settings.increaseMonth)===i+1?'selected':'')+'>'+m+'</option>').join('')+'</select></div>'+
+    '<div class="fld"><label>رصيد افتتاحي (اختياري)</label><input id="fo" type="number" value="'+(c?c.openingBalance||0:0)+'"></div></div>'+
+    '<button class="btn p" style="width:100%;margin-top:4px" onclick="saveContract(\''+(c?c.id:'')+'\')">حفظ</button>'+
+    (c?'<button class="btn g" style="width:100%;margin-top:8px" onclick="delContract(\''+c.id+'\')">حذف العقد</button>':''));
+}
+async function saveContract(id){
+  const name=(el('fu').value||'').trim(),type=el('ft').value,tenant=(el('fn').value||'').trim();
+  const phone=(el('fp').value||'').trim(),amount=+el('fa').value||0,cycle=el('fc').value;
+  const dueDay=Math.min(28,Math.max(1,+el('fd').value||1)),startDate=el('fs').value;
+  const increasePct=+el('fi').value||0,lengthMonths=+el('fl').value||0;
+  const increaseMonth=+el('fm').value||12,openingBalance=+el('fo').value||0;
+  if(!name||!tenant||!amount||!startDate){toast('كمّل الوحدة والمستأجر والمبلغ والبداية');return;}
+  try{
+    let unitId=null;
+    if(id){const c=S.contracts.find(x=>x.id===id);unitId=c.unitId;
+      if(unitId)await db.collection(COL.units).doc(unitId).set({name,type},{merge:true});
+      await db.collection(COL.contracts).doc(id).set({unitId,unitName:name,tenant,phone,amount,cycle,dueDay,startDate,increasePct,lengthMonths,increaseMonth,openingBalance,updatedAt:new Date().toISOString()},{merge:true});
+    }else{
+      const r=await db.collection(COL.units).add({name,type,createdAt:new Date().toISOString()});unitId=r.id;
+      await db.collection(COL.contracts).add({unitId,unitName:name,tenant,phone,amount,cycle,dueDay,startDate,increasePct,lengthMonths,increaseMonth,openingBalance,active:true,createdAt:new Date().toISOString(),by:S.user.name});
+    }
+    await addEvent(id?'contract_edit':'contract_add',(id?'تعديل':'إضافة')+' عقد '+tenant+' — '+name);
+    closeSheet();toast('اتحفظ');if(!id)go('list');
+  }catch(e){toast('مشكلة: '+e.code);}
+}
+async function delContract(id){
+  if(!confirm('تحذف العقد؟ الدفعات المسجلة هتفضل في النظام.'))return;
+  try{await db.collection(COL.contracts).doc(id).update({active:false});closeSheet();go('list');toast('اتحذف');}catch(e){toast('مشكلة: '+e.code);}
+}
+/* ================= WHATSAPP + STATEMENT ================= */
+function waMsg(cid){
+  const c=S.contracts.find(x=>x.id===cid);if(!c)return;
+  const b=Math.max(0,balanceOf(c)),a=arrearsInfo(c);
+  const u=S.units.find(u=>u.id===c.unitId);
+  const txt='أستاذ '+c.tenant+'، تحية طيبة. تذكير بإيجار '+(u?u.name:c.unitName||'الوحدة')+
+    (b>0?': المطلوب '+num(b)+' ج.م'+(a?' متأخر من '+dstr(a.from):''):': الإيجار مستحق النهاردة')+
+    '. شكرًا لتعاونك. — دفتر إيجارات';
+  let ph=(c.phone||'').replace(/\D/g,'');
+  if(ph.startsWith('0'))ph='20'+ph.slice(1);else if(ph.startsWith('20')){}else if(ph)ph='20'+ph;
+  window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(txt),'_blank');
+}
+function statement(cid){
+  const c=S.contracts.find(x=>x.id===cid);if(!c)return;
+  const u=S.units.find(u=>u.id===c.unitId);
+  const L=ledger(c);
+  const rows=L.map(r=>'<tr><td>'+dstr(r.date)+'</td><td>'+esc(r.t)+(r.sub?' — '+esc(r.sub):'')+'</td><td style="text-align:left">'+(r.amt>=0?num(r.amt):'('+num(-r.amt)+')')+'</td><td style="text-align:left">'+num(r.run)+'</td></tr>').join('');
+  const w=window.open('','_blank');
+  w.document.write('<html dir="rtl"><head><meta charset="utf-8"><title>بيان حساب — '+esc(c.tenant)+'</title>'+
+    '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">'+
+    '<style>body{font-family:Cairo,sans-serif;padding:28px;color:#12211c}h1{font-size:20px;margin:0}small{color:#6d7d77}'+
+    'table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}th,td{border-bottom:1px solid #e4eae6;padding:8px 6px;text-align:right}th{background:#f2f6f4;font-size:12px}'+
+    '.sum{display:flex;gap:18px;margin-top:14px;font-size:13px;font-weight:700}.b{color:#b3261e}</style></head><body>'+
+    '<h1>بيان حساب — '+esc(c.tenant)+'</h1><small>'+esc((u&&u.name)||'')+' · '+(c.cycle==='annual'?'إيجار سنوي':'إيجار شهري')+' · '+
+    'الاستحقاق يوم '+(c.dueDay||1)+' · من '+dfull(new Date(c.startDate+"T00:00:00"))+'</small>'+
+    '<div class="sum"><div>الرصيد المستحق: <span class="b">'+num(Math.max(0,balanceOf(c)))+' ج.م</span></div>'+
+    '<div>تاريخ البيان: '+dfull(today())+'</div></div>'+
+    '<table><tr><th>التاريخ</th><th>البيان</th><th style="text-align:left">مستحق</th><th style="text-align:left">الرصيد</th></tr>'+rows+'</table>'+
+    '<p style="margin-top:22px;font-size:11px;color:#6d7d77">دفتر إيجارات — '+dfull(today())+'</p></body></html>');
+  w.document.close();setTimeout(()=>w.print(),600);
+}
+/* ================= REMINDERS ================= */
+function reminderItems(){
+  const t=today(),out=[];
+  S.contracts.filter(c=>c.active!==false).forEach(c=>{
+    const a=arrearsInfo(c);
+    if(a&&a.days>0)out.push({c,type:'late',text:'متأخر '+a.days+' يوم — '+num(Math.max(0,balanceOf(c)))+' ج.م',short:'متأخر '+a.days+' يوم'});
+    else{const nd=nextDue(c);if(nd){const d=days(t,nd.date);if(d===0)out.push({c,type:'today',text:'مستحق النهاردة — '+num(nd.amount)+' ج.م',short:'مستحق النهاردة'});else if(d>0&&d<=(S.settings.beforeDays||0))out.push({c,type:'soon',text:'فاضل '+d+' أيام — '+num(nd.amount)+' ج.م',short:'فاضل '+d+' أيام'});}}
+  });
+  return out;
+}
+function checkReminders(){
+  if(!S.settings.notify)return;
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const key='ij_notified_'+ymd(today());
+  if(sessionStorage.getItem(key))return;
+  const items=reminderItems();
+  if(!items.length)return;
+  sessionStorage.setItem(key,'1');
+  new Notification('دفتر إيجارات — عندك '+items.length+' تذكير',{body:items.slice(0,3).map(i=>i.c.tenant+': '+i.text).join('\n')});
+}
+setTimeout(()=>{if(S.ready)checkReminders();},4000);
+
+</script>
+</body></html>
