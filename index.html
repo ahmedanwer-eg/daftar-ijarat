@@ -132,7 +132,7 @@ body{font-family:Cairo,system-ui,-apple-system,sans-serif;background:var(--bg);c
   <p style="margin-top:14px;font-size:10.5px">الحسابين: Ahmed و aboda — نفس الصلاحيات</p>
 </div></div>
 
-<div id="setup" class="hide" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#0f6a51,#083a2d)"><div class="lbox">
+<div id="setup" class="hide" style="min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#0f6a51,#083a2d)"><div class="lbox">
   <h2>إنشاء حساب</h2><p>مرة واحدة بس</p>
   <div class="err" id="serr"></div>
   <div class="fld"><label>المستخدم</label><select id="su"><option value="ahmed">أحمد</option><option value="aboda">عبودة</option></select></div>
@@ -140,14 +140,22 @@ body{font-family:Cairo,system-ui,-apple-system,sans-serif;background:var(--bg);c
   <button class="btn p" style="width:100%;margin-top:6px" id="sbtn">إنشاء الحساب</button>
 </div></div>
 <script>
-if(location.hash==='#setup'){document.addEventListener('DOMContentLoaded',()=>{el('login').classList.add('hide');el('setup').classList.remove('hide');el('setup').style.display='flex';});}
-el('sbtn').onclick=async()=>{
-  const k=el('su').value,p=el('sp').value,box=el('serr');
-  box.style.display='none';el('sbtn').textContent='...';
-  try{await auth.createUserWithEmailAndPassword(USERS[k].email,p);box.style.background='#e9f4ef';box.style.color='#0e5c46';box.textContent='تم إنشاء حساب '+USERS[k].name;box.style.display='block';}
-  catch(e){box.textContent=e.code;box.style.display='block';}
-  el('sbtn').textContent='إنشاء الحساب';
-};
+(function(){
+  if(location.hash.indexOf('#setup')!==0)return;
+  document.addEventListener('DOMContentLoaded',function(){
+    var l=document.getElementById('login');if(l)l.style.setProperty('display','none','important');
+    var s=document.getElementById('setup');s.classList.remove('hide');s.style.display='flex';
+    var b=document.getElementById('sbtn');
+    b.onclick=async function(){
+      var k=document.getElementById('su').value,p=document.getElementById('sp').value,box=document.getElementById('serr');
+      box.style.display='none';b.textContent='...';
+      try{await firebase.auth().createUserWithEmailAndPassword(window.__USERS[k].email,p);
+        box.style.background='#e9f4ef';box.style.color='#0e5c46';box.textContent='تم إنشاء حساب '+window.__USERS[k].name;box.style.display='block';}
+      catch(e){box.textContent=e.code;box.style.display='block';}
+      b.textContent='إنشاء الحساب';
+    };
+  });
+})();
 </script>
 <div id="app" class="hide">
   <div class="wrap" id="view"></div>
@@ -164,7 +172,7 @@ firebase.initializeApp(CFG);
 const auth=firebase.auth(), db=firebase.firestore();
 const COL={units:'ij_units',contracts:'ij_contracts',payments:'ij_payments',settings:'ij_settings',events:'ij_events'};
 const SUF='#dftr-stg';
-const USERS={ahmed:{email:'ahmed@daftar-ijarat.app',name:'أحمد'},aboda:{email:'aboda@daftar-ijarat.app',name:'عبودة'}};
+const USERS={ahmed:{email:'ahmed@daftar-ijarat.app',name:'أحمد'},aboda:{email:'aboda@daftar-ijarat.app',name:'عبودة'}};window.__USERS=USERS;
 const M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const S={units:[],contracts:[],payments:[],settings:{beforeDays:3,onDue:true,afterEvery:5,increaseMonth:12,recipients:['ahmed','aboda'],notify:true,wa:true},user:null,view:'list',filter:'all',open:null,ready:false};
 const $=s=>document.querySelector(s);
